@@ -4756,7 +4756,7 @@ html body #itemTableBody tr:last-child td { border-bottom: 1px solid #D4B896 !im
         }
 
         function calculateBowelStats(records) {
-            const statsPanel = document.getElementById('bowelStats');
+            const statsPanel = document.getElementById('bowelStats');   // 統計框已移除時為 null
             if (!statsPanel) return;
             if (records.length === 0) {
                 statsPanel.innerHTML =
@@ -6321,6 +6321,13 @@ html body .cat-list-item .cat-actions .btn-sm {
     line-height: 1.3 !important;
     white-space: nowrap !important;
 }
+</style>
+<!-- ============================================================
+     ✏️ 拉拉猴記｜移除篩選列與統計框（畫面隱藏，程式保留）
+     日曆點選某天仍會借用隱藏的日期欄位切換列表，所以不直接刪除
+     ============================================================ -->
+<style id="bowel-remove-filter-stats">
+html body #tab-other .top-controls-wrapper { display: none !important; }
 </style>
 </body>
 </html>

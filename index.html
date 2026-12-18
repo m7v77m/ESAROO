@@ -3403,8 +3403,18 @@ html body #itemTableBody tr:last-child td { border-bottom: 1px solid #D4B896 !im
                     <input type="text" id="weatherNote" maxlength="100" placeholder="例如：早上涼、下午悶熱">
                 </div>
                 <div class="input-box" style="width:100%;">
-                    <label>天氣（可複選）</label>
+                    <label>天氣（可複選） <button type="button" class="wx-manage-btn" onclick="wxToggleManager()">✏️ 編輯符號</button></label>
                     <div id="wxChips" class="tag-container"></div>
+                    <div id="wxManager" class="wx-manager" style="display:none;">
+                        <div class="wx-manager-title">天氣符號管理</div>
+                        <div id="wxManagerList"></div>
+                        <div class="wx-manager-add">
+                            <input type="text" id="wxNewEmoji" maxlength="8" placeholder="符號" aria-label="新天氣符號">
+                            <input type="text" id="wxNewLabel" maxlength="12" placeholder="名稱" aria-label="新天氣名稱">
+                            <button type="button" onclick="wxAddSymbol()">＋新增</button>
+                        </div>
+                        <div class="wx-manager-note">改符號或名稱後會自動儲存；刪除符號不會刪除已記錄的天氣。</div>
+                    </div>
                 </div>
                 <button type="button" class="btn-add" id="wxSaveBtn" onclick="wxSave()">儲存</button>
                 <button type="button" class="btn-reset" id="wxDelBtn" onclick="wxDeleteForm()" style="display:none;">刪除這天</button>
@@ -5365,6 +5375,7 @@ const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     try { localStorage.setItem(LS_PREV, localStorage.getItem('MonthlyDataMgmt') || ''); } catch (e) {}   // 被覆蓋前先留一份舊的在本機
     appData = {
       electricity: c.electricity || [], items: c.items || [], bowel: c.bowel || [], weather: c.weather || [],
+      weatherSymbols: c.weatherSymbols || null,
       categories: c.categories || ["衛浴用品", "廚房用品", "清潔用品", "3C耗材", "其他"],
       _savedAt: c._savedAt || 0
     };
@@ -6295,21 +6306,87 @@ html body #tab-other .top-controls-wrapper { display: none !important; }
 </style>
 
 <style id="weather-css">
-/* 天氣分頁：版面規則直接沿用灌溉頁(#tab-other)與用品頁(#itemFilterTags)，這裡只放天氣專屬的 */
+/* 天氣分頁：間距沿用前三頁的 10.5px 大間距與用品標籤 6.5px 小間距 */
+html body #tab-weather { box-sizing: border-box !important; max-width: 100% !important; overflow-x: hidden !important; }
+html body #tab-weather .form-group,
+html body #tab-weather .input-box { box-sizing: border-box !important; max-width: 100% !important; min-width: 0 !important; }
+html body #wxChips.tag-container {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 6.5px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-top: 4px !important;
+    margin-bottom: 1px !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+}
+html body #wxChips .filter-tag {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 52px !important;
+    min-height: 52px !important;
+    padding: 3px 2px !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    cursor: pointer;
+}
 #wxChips .wx-e { display: block; font-size: 18px; line-height: 1.25; }
-#wxChips .filter-tag { cursor: pointer; }
+html body #wxChips .ft-name { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.wx-manage-btn { margin-left: 6px; padding: 2px 9px; border: 1px dashed #8fa382; border-radius: 999px; background: transparent; color: var(--matcha-dark); font: inherit; font-size: 12px; cursor: pointer; }
+.wx-manager { margin-top: 10.5px; padding: 10.5px; border: 1px dashed #D4B896; border-radius: 15px; background: var(--cream); box-sizing: border-box; max-width: 100%; }
+.wx-manager-title { font-weight: 700; color: var(--matcha-dark); margin-bottom: 6.5px; }
+.wx-manager-row, .wx-manager-add { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 6.5px; align-items: center; margin-bottom: 6.5px; }
+.wx-manager input { width: 100% !important; min-width: 0 !important; height: 38px !important; padding: 4px 8px !important; box-sizing: border-box !important; text-align: center; }
+.wx-manager button { height: 38px; padding: 4px 12px; border: 1px dashed #8fa382; border-radius: 999px; background: #DFE7D8; color: var(--matcha-dark); font: inherit; cursor: pointer; white-space: nowrap; }
+.wx-manager .wx-del-symbol { background: #f6e3e3; border-color: #c98a8a; color: #9b3d3d; }
+.wx-manager-note { font-size: 11.5px; color: var(--text-muted); line-height: 1.5; }
+html body #tab-weather > table { width: 100% !important; max-width: 100% !important; table-layout: fixed !important; box-sizing: border-box !important; }
+html body #tab-weather > table th:nth-child(1) { width: 24% !important; }
+html body #tab-weather > table th:nth-child(2) { width: 25% !important; }
+html body #tab-weather > table th:nth-child(3) { width: 27% !important; }
+html body #tab-weather > table th:nth-child(4) { width: 24% !important; }
+html body #tab-weather > table th,
+html body #tab-weather > table td { box-sizing: border-box !important; min-width: 0 !important; overflow-wrap: anywhere !important; word-break: break-word !important; }
+html body #tab-weather > table td.action-cell { white-space: normal !important; }
+html body #tab-weather > table .btn-sm { max-width: 100% !important; margin: 1px !important; white-space: nowrap !important; }
 .wx-ico { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1px; font-size: 14px; line-height: 1.25; }
 #tab-weather.wx-cal-mode > table { display: none !important; }
 html body #tab-weather.wx-cal-mode { padding-bottom: 10.5px !important; }
 @media screen and (max-width: 768px) {
     .wx-ico { font-size: 11px; }
+    html body #wxChips .filter-tag { height: 50px !important; min-height: 50px !important; }
 }
 </style>
 <script id="weather-js">
 (function () {
-    var WX = [['sunny','☀️','晴'],['partly','⛅','多雲'],['cloudy','☁️','陰'],['rain','🌧️','雨'],['storm','⛈️','雷雨'],
+    var DEFAULT_WX = [['sunny','☀️','晴'],['partly','⛅','多雲'],['cloudy','☁️','陰'],['rain','🌧️','雨'],['storm','⛈️','雷雨'],
               ['fog','🌫️','霧霾'],['wind','💨','大風'],['hot','🥵','悶熱'],['cold','🥶','濕冷'],['freeze','❄️','寒流']];
-    var MAP = {}; WX.forEach(function (w) { MAP[w[0]] = w; });
+    var WX = DEFAULT_WX.slice();
+    var MAP = {};
+    function rebuildMap() { MAP = {}; WX.forEach(function (w) { MAP[w[0]] = w; }); }
+    function loadSymbols() {
+        var saved = (typeof appData !== 'undefined' && appData) ? appData.weatherSymbols : null;
+        if (Array.isArray(saved) && saved.length) {
+            WX = saved.filter(function (w) { return Array.isArray(w) && w[0] && w[1] && w[2]; })
+                      .map(function (w) { return [String(w[0]), String(w[1]), String(w[2])]; });
+            if (!WX.length) WX = DEFAULT_WX.slice();
+        } else WX = DEFAULT_WX.slice();
+        rebuildMap();
+    }
+    function persistSymbols() {
+        appData.weatherSymbols = WX.map(function (w) { return w.slice(); });
+        rebuildMap();
+        if (typeof saveData === 'function') saveData();
+        buildChips(); paintChips(); buildManager(); renderWeather();
+    }
     var sel = [];
     var view = 'list';
     var now = new Date();
@@ -6330,9 +6407,44 @@ html body #tab-weather.wx-cal-mode { padding-bottom: 10.5px !important; }
 
     function buildChips() {
         $('wxChips').innerHTML = WX.map(function (w) {
-            return '<span class="filter-tag" data-k="' + w[0] + '" onclick="wxToggle(\'' + w[0] + '\')"><span class="wx-e">' + w[1] + '</span><span class="ft-name">' + w[2] + '</span></span>';
+            return '<span class="filter-tag" data-k="' + esc(w[0]) + '" onclick="wxToggle(\'' + esc(w[0]) + '\')"><span class="wx-e">' + esc(w[1]) + '</span><span class="ft-name">' + esc(w[2]) + '</span></span>';
         }).join('');
     }
+    function buildManager() {
+        var box = $('wxManagerList'); if (!box) return;
+        box.innerHTML = WX.map(function (w, i) {
+            return '<div class="wx-manager-row">' +
+                '<input type="text" maxlength="8" value="' + esc(w[1]) + '" aria-label="天氣符號" onchange="wxEditSymbol(' + i + ',0,this.value)">' +
+                '<input type="text" maxlength="12" value="' + esc(w[2]) + '" aria-label="天氣名稱" onchange="wxEditSymbol(' + i + ',1,this.value)">' +
+                '<button type="button" class="wx-del-symbol" onclick="wxDeleteSymbol(' + i + ')">刪除</button></div>';
+        }).join('');
+    }
+    window.wxToggleManager = function () {
+        var box = $('wxManager');
+        box.style.display = box.style.display === 'none' ? '' : 'none';
+        if (box.style.display !== 'none') buildManager();
+    };
+    window.wxEditSymbol = function (i, field, value) {
+        value = String(value || '').trim();
+        if (!WX[i] || !value) { buildManager(); return; }
+        WX[i][field + 1] = value;
+        persistSymbols();
+    };
+    window.wxDeleteSymbol = function (i) {
+        if (!WX[i]) return;
+        if (WX.length <= 1) return alert('至少要留一個天氣符號');
+        if (!confirm('確定要刪除「' + WX[i][1] + WX[i][2] + '」這個符號嗎？已記錄的天氣不會被刪除。')) return;
+        sel = sel.filter(function (k) { return k !== WX[i][0]; });
+        WX.splice(i, 1);
+        persistSymbols();
+    };
+    window.wxAddSymbol = function () {
+        var emoji = $('wxNewEmoji').value.trim(), name = $('wxNewLabel').value.trim();
+        if (!emoji || !name) return alert('請輸入符號和名稱');
+        WX.push(['wx' + Date.now(), emoji, name]);
+        $('wxNewEmoji').value = ''; $('wxNewLabel').value = '';
+        persistSymbols();
+    };
     function paintChips() {
         document.querySelectorAll('#wxChips .filter-tag').forEach(function (b) {
             b.classList.toggle('active', sel.indexOf(b.getAttribute('data-k')) > -1);
@@ -6453,12 +6565,14 @@ html body #tab-weather.wx-cal-mode { padding-bottom: 10.5px !important; }
 
     window.renderWeather = function () {
         if (!$('wxTableBody')) return;
+        loadSymbols(); buildChips(); paintChips(); buildManager();
         list();
         if (view === 'cal') renderCal(); else renderList();
     };
 
     window.addEventListener('load', function () {
-        buildChips();
+        loadSymbols();
+        buildChips(); buildManager();
         var inp = $('weatherDate');
         inp.value = todayStr();
         inp.addEventListener('change', function () { loadForm(inp.value); });

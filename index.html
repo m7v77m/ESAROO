@@ -3417,7 +3417,7 @@ html body #itemTableBody tr:last-child td { border-bottom: 1px solid #D4B896 !im
                         <div class="wx-manager-add">
                             <input type="text" id="wxNewEmoji" maxlength="8" placeholder="符號" aria-label="新天氣符號">
                             <input type="text" id="wxNewLabel" maxlength="12" placeholder="名稱" aria-label="新天氣名稱">
-                            <button type="button" onclick="wxAddSymbol()">＋新增</button>
+                            <button type="button" onclick="wxAddSymbol()">新增</button>
                         </div>
                         <div class="wx-manager-note">改符號或名稱後會自動儲存；刪除符號不會刪除已記錄的天氣。</div>
                     </div>
@@ -6608,11 +6608,43 @@ html body #tab-weather .wx-action-row .wx-manage-btn { border: 1.5px dashed #8fa
         m.classList.add('hide');
         setTimeout(function () { if (m.parentNode) m.parentNode.removeChild(m); }, 300);
     }
+    var startedAt = Date.now();
     window.addEventListener('load', function () {
-        requestAnimationFrame(function () { requestAnimationFrame(hideMask); });
+        var wait = Math.max(0, 5000 - (Date.now() - startedAt));
+        setTimeout(function () {
+            requestAnimationFrame(function () { requestAnimationFrame(hideMask); });
+        }, wait);
     });
-    setTimeout(hideMask, 3000);
+    setTimeout(hideMask, 8000);
 })();
 </script>
+<style id="final-width-fix-2">
+/* 下方大卡片直接跟導航列同寬，不再靠容器內距推算 */
+html body > .navbar,
+html body > .container > .tab-content {
+    width: calc(100% - 19px) !important;
+    max-width: calc(100% - 19px) !important;
+    margin-left: 9.5px !important;
+    margin-right: 9.5px !important;
+    box-sizing: border-box !important;
+}
+html body > .container { padding-left: 0 !important; padding-right: 0 !important; }
+/* 編輯符號：虛線膠囊框 */
+html body #tab-weather .wx-action-row .wx-manage-btn { border-radius: 999px !important; }
+/* 符號管理：名稱欄與上方名稱框等寬，新增與刪除等寬 */
+html body #tab-weather .wx-manager-row,
+html body #tab-weather .wx-manager-add {
+    display: grid !important;
+    grid-template-columns: 58px minmax(0, 1fr) 64px !important;
+    gap: 6.5px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+html body #tab-weather .wx-manager-row > *,
+html body #tab-weather .wx-manager-add > * { width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; }
+/* 三個區塊之間的上下間隙拉開 */
+html body #tab-weather .form-group .input-box:nth-child(3) { margin-top: 14px !important; }
+html body #tab-weather .bcal-switch { margin-top: 18px !important; }
+</style>
 </body>
 </html>

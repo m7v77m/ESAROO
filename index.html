@@ -6375,7 +6375,7 @@ html body #tab-weather.wx-cal-mode { padding-bottom: 10.5px !important; }
 </style>
 <script id="weather-js">
 (function () {
-    var DEFAULT_WX = [['sun','🌞','炙陽'],['partly','⛅','多雲'],['cloudy','☁','陰天'],['rainbow','🌈','彩虹'],['rain','🌧','小雨/中雨'],['thunder','⚡','閃電/打雷'],['thunderstorm','⛈','雷電暴雨'],['wind','💨','刮風'],['typhoon','🌪','颱風'],['coldwave','❄','寒流']];
+    var DEFAULT_WX = [['sun','🌞','炙陽'],['partly','⛅','多雲'],['cloudy','☁','陰天'],['rainbow','🌈','彩虹'],['rain','🌧','小中雨'],['thunder','⚡','閃電打雷'],['thunderstorm','⛈','雷電暴雨'],['wind','💨','刮風'],['typhoon','🌪','颱風'],['coldwave','❄','寒流']];
     var WX = DEFAULT_WX.slice();
     var MAP = {};
     function rebuildMap() { MAP = {}; WX.forEach(function (w) { MAP[w[0]] = w; }); }

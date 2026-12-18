@@ -3043,6 +3043,7 @@ html body #itemTableBody tr:last-child td { border-bottom: 1px solid #D4B896 !im
                     <a href="javascript:void(0)" class="tab-link active" onclick="switchTab(event, 'tab-elec')">`⚡° 電費 .˖𓍢ִ໋𖧧</a>
                     <a href="javascript:void(0)" class="tab-link" onclick="switchTab(event, 'tab-items')">`🛒° 用品 .˖𓍢ִ໋𖧧</a>
                     <a href="javascript:void(0)" class="tab-link" onclick="switchTab(event, 'tab-other')">`💩° 灌溉 .˖𓍢ִ໋𖧧</a>
+                    <a href="javascript:void(0)" class="tab-link" onclick="switchTab(event, 'tab-weather')">`🌤️° 天氣 .˖𓍢ִ໋𖧧</a>
                 </div>
             </div>
             <div class="nav-item">
@@ -3381,6 +3382,60 @@ html body #itemTableBody tr:last-child td { border-bottom: 1px solid #D4B896 !im
 
     </div>
 
+        <!-- ============================================================ -->
+        <!--  TAB : 天氣（每天一筆，可複選符號）                          -->
+        <!-- ============================================================ -->
+        <div id="tab-weather" class="tab-content">
+            <div class="wx-card">
+                <div class="wx-title">🌤️ 記錄天氣概況 <span class="wx-sub">（可複選）</span></div>
+                <div class="form-group">
+                    <div class="input-box">
+                        <label>日期</label>
+                        <input type="date" id="weatherDate">
+                    </div>
+                    <div class="input-box" style="flex-grow:1; max-width:600px;">
+                        <label>備註（選填）</label>
+                        <input type="text" id="weatherNote" maxlength="100" placeholder="例如：早上涼、下午悶熱">
+                    </div>
+                </div>
+                <div class="wx-chips" id="wxChips"></div>
+                <div class="wx-actions">
+                    <button type="button" class="btn-add" id="wxSaveBtn" onclick="wxSave()">儲存</button>
+                    <button type="button" class="btn-reset" id="wxDelBtn" onclick="wxDeleteForm()" style="display:none;">刪除這天</button>
+                </div>
+            </div>
+
+            <div class="bcal-switch" id="wxSwitch">
+                <button type="button" class="bcal-tab active" id="wxTabList" onclick="wxSetView('list')">📋 列表</button>
+                <button type="button" class="bcal-tab" id="wxTabCal" onclick="wxSetView('cal')">📅 月曆</button>
+            </div>
+
+            <div class="bcal-wrap" id="wxCalendar" style="display:none;">
+                <div class="bcal-head">
+                    <button type="button" class="bcal-nav" onclick="wxShift(-1)" aria-label="上個月">‹</button>
+                    <div class="bcal-title" id="wxCalTitle"></div>
+                    <button type="button" class="bcal-nav" onclick="wxShift(1)" aria-label="下個月">›</button>
+                    <button type="button" class="bcal-today" onclick="wxGoToday()">今天</button>
+                </div>
+                <div class="bcal-summary" id="wxCalSummary"></div>
+                <div class="bcal-week"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+                <div class="bcal-grid" id="wxCalGrid"></div>
+                <div class="bcal-detail" id="wxCalDetail"></div>
+            </div>
+
+            <table id="wxTable">
+                <thead>
+                    <tr>
+                        <th>日期</th>
+                        <th>天氣</th>
+                        <th>備註內容</th>
+                        <th>操作編輯</th>
+                    </tr>
+                </thead>
+                <tbody id="wxTableBody"></tbody>
+            </table>
+        </div>
+
     <!-- ===== 分類管理 Modal ===== -->
     <div class="modal-overlay" id="categoryModal">
         <div class="modal-box">
@@ -3414,7 +3469,7 @@ html body #itemTableBody tr:last-child td { border-bottom: 1px solid #D4B896 !im
         let appData = {
             electricity: [],
             items: [],
-            bowel: [],
+            bowel: [], weather: [],
             categories: ["衛浴用品", "廚房用品", "清潔用品", "3C耗材", "其他"]
         };
 
@@ -3875,7 +3930,7 @@ html body #itemTableBody tr:last-child td { border-bottom: 1px solid #D4B896 !im
                 appData = {
                     electricity: [],
                     items: [],
-                    bowel: [],
+                    bowel: [], weather: [],
                     categories: ["衛浴用品", "廚房用品", "清潔用品", "3C耗材", "其他"]
                 };
                 resetFilters();
@@ -4852,6 +4907,7 @@ html body #itemTableBody tr:last-child td { border-bottom: 1px solid #D4B896 !im
             renderElectricity();
             renderItems();
             renderBowel();
+            if (typeof renderWeather === 'function') renderWeather();
         }
     </script>
 
@@ -4866,7 +4922,8 @@ html body #itemTableBody tr:last-child td { border-bottom: 1px solid #D4B896 !im
         'itemFilterStartDate', 'itemFilterEndDate',
         'itemStartDate', 'itemEndDate',
         'bowelFilterStartDate', 'bowelFilterEndDate',
-        'bowelDate'
+        'bowelDate',
+        'weatherDate'
     ];
 
     function todayString(){
@@ -5268,7 +5325,7 @@ const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     t.textContent = msg; t.classList.add('show');
     clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), ms || 3500);
   }
-  const hasData = s => ((s.electricity || []).length + (s.items || []).length + (s.bowel || []).length) > 0;
+  const hasData = s => ((s.electricity || []).length + (s.items || []).length + (s.bowel || []).length + (s.weather || []).length) > 0;
   const getLast = () => parseInt(localStorage.getItem(LS_SYNC), 10) || 0;
   const setLast = v => { try { localStorage.setItem(LS_SYNC, String(v || 0)); } catch (e) {} };
   const setMenu = txt => { const a = $('menuCloud'); if (a) a.innerHTML = txt; };
@@ -5302,7 +5359,7 @@ const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   function applyCloud(c){
     try { localStorage.setItem(LS_PREV, localStorage.getItem('MonthlyDataMgmt') || ''); } catch (e) {}   // 被覆蓋前先留一份舊的在本機
     appData = {
-      electricity: c.electricity || [], items: c.items || [], bowel: c.bowel || [],
+      electricity: c.electricity || [], items: c.items || [], bowel: c.bowel || [], weather: c.weather || [],
       categories: c.categories || ["衛浴用品", "廚房用品", "清潔用品", "3C耗材", "其他"],
       _savedAt: c._savedAt || 0
     };
@@ -6225,5 +6282,192 @@ html body .cat-list-item .cat-actions .btn-sm {
 <style id="bowel-remove-filter-stats">
 html body #tab-other .top-controls-wrapper { display: none !important; }
 </style>
+
+<style id="weather-css">
+/* 天氣分頁：記錄卡片＋符號按鈕（月曆沿用灌溉月曆的 bcal-* 樣式） */
+.wx-card { background: var(--cream); border: 1px solid var(--border-light); border-radius: 18px; padding: 12px; margin-bottom: 10px; max-width: 820px; }
+.wx-title { font-weight: 700; font-size: 14px; color: var(--matcha-dark); margin-bottom: 8px; }
+.wx-sub { font-weight: 400; font-size: 12px; color: var(--text-light); }
+.wx-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.wx-chip { border: 1.5px solid #8fa382; background: var(--milk-tea-pale); color: var(--text-main); font-family: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+.wx-chip .wx-e { font-size: 16px; line-height: 1; }
+.wx-chip.on { background: #8fa382; color: #fff; }
+.wx-actions { display: flex; gap: 8px; margin-top: 8px; }
+.wx-ico { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1px; font-size: 14px; line-height: 1.25; }
+.wx-tags { white-space: nowrap; }
+#wxTable { margin-top: 0; }
+html body #tab-weather .bcal-cell { border-radius: 7.5px !important; }
+html body #tab-weather .bcal-switch { margin-top: 5.5px; margin-bottom: 10px; }
+html body #tab-weather .bcal-wrap { margin-bottom: 0; }
+#tab-weather.wx-cal-mode > table { display: none !important; }
+html body #tab-weather.wx-cal-mode { padding-bottom: 10.5px !important; }
+@media screen and (max-width: 768px) {
+    .wx-card { max-width: none; }
+    .wx-ico { font-size: 11px; }
+    .wx-chip { padding: 6px 10px; }
+}
+</style>
+<script id="weather-js">
+(function () {
+    var WX = [['sunny','☀️','晴'],['partly','⛅','多雲'],['cloudy','☁️','陰'],['rain','🌧️','雨'],['storm','⛈️','雷雨'],
+              ['fog','🌫️','霧霾'],['wind','💨','大風'],['hot','🥵','悶熱'],['cold','🥶','濕冷'],['freeze','❄️','寒流']];
+    var MAP = {}; WX.forEach(function (w) { MAP[w[0]] = w; });
+    var sel = [];
+    var view = 'list';
+    var now = new Date();
+    var cur = { y: now.getFullYear(), m: now.getMonth() };
+    var selDate = '';
+    var DAY = ['日','一','二','三','四','五','六'];
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function ymd(y, m, d) { return y + '-' + pad(m + 1) + '-' + pad(d); }
+    function todayStr() { var t = new Date(); return ymd(t.getFullYear(), t.getMonth(), t.getDate()); }
+    function esc(t) { return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function wd(ds) { var p = String(ds).split('-'); if (p.length !== 3) return ''; var d = new Date(+p[0], +p[1]-1, +p[2]); return isNaN(d) ? '' : '(' + DAY[d.getDay()] + ')'; }
+    function list() { if (!Array.isArray(appData.weather)) appData.weather = []; return appData.weather; }
+    function find(date) { return list().find(function (r) { return r && r.date === date; }); }
+    function emoji(k) { return MAP[k] ? MAP[k][1] : '❓'; }
+    function label(k) { return MAP[k] ? MAP[k][2] : '未知'; }
+    function $(id) { return document.getElementById(id); }
+
+    function buildChips() {
+        $('wxChips').innerHTML = WX.map(function (w) {
+            return '<button type="button" class="wx-chip" data-k="' + w[0] + '" onclick="wxToggle(\'' + w[0] + '\')"><span class="wx-e">' + w[1] + '</span>' + w[2] + '</button>';
+        }).join('');
+    }
+    function paintChips() {
+        document.querySelectorAll('#wxChips .wx-chip').forEach(function (b) {
+            b.classList.toggle('on', sel.indexOf(b.getAttribute('data-k')) > -1);
+        });
+    }
+    function loadForm(date) {
+        var rec = date ? find(date) : null;
+        sel = rec && Array.isArray(rec.tags) ? rec.tags.slice() : [];
+        $('weatherNote').value = rec ? (rec.note || '') : '';
+        $('wxSaveBtn').textContent = rec ? '更新這天' : '儲存';
+        $('wxDelBtn').style.display = rec ? '' : 'none';
+        paintChips();
+    }
+
+    window.wxToggle = function (k) {
+        var i = sel.indexOf(k);
+        if (i > -1) sel.splice(i, 1); else sel.push(k);
+        paintChips();
+    };
+    window.wxSave = function () {
+        var date = $('weatherDate').value;
+        var note = $('weatherNote').value.trim();
+        if (!date) return alert('請先選日期');
+        if (!sel.length && !note) return alert('請至少選一個天氣符號，或寫一點備註');
+        var rec = find(date);
+        if (rec) { rec.tags = sel.slice(); rec.note = note; }
+        else list().push({ id: Date.now(), date: date, tags: sel.slice(), note: note });
+        selDate = date;
+        var d = date.split('-'); cur = { y: +d[0], m: +d[1] - 1 };
+        saveData();
+        loadForm(date);
+    };
+    function removeDate(date) {
+        if (!confirm('確定要刪除 ' + date + ' 的天氣紀錄嗎？')) return;
+        appData.weather = list().filter(function (r) { return r && r.date !== date; });
+        saveData();
+        if ($('weatherDate').value === date) loadForm(date);
+    }
+    window.wxDeleteForm = function () { removeDate($('weatherDate').value); };
+    window.wxDelete = function (date) { removeDate(date); };
+    window.wxEdit = function (date) {
+        $('weatherDate').value = date;
+        loadForm(date);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    window.wxPick = function (date) {
+        selDate = date;
+        $('weatherDate').value = date;
+        loadForm(date);
+        renderCal();
+    };
+    window.wxSetView = function (v) {
+        view = v;
+        $('wxTabList').classList.toggle('active', v === 'list');
+        $('wxTabCal').classList.toggle('active', v === 'cal');
+        $('wxCalendar').style.display = v === 'cal' ? '' : 'none';
+        $('tab-weather').classList.toggle('wx-cal-mode', v === 'cal');
+        renderWeather();
+    };
+    window.wxShift = function (n) {
+        cur.m += n;
+        if (cur.m < 0) { cur.m = 11; cur.y--; } else if (cur.m > 11) { cur.m = 0; cur.y++; }
+        renderCal();
+    };
+    window.wxGoToday = function () { var t = new Date(); cur = { y: t.getFullYear(), m: t.getMonth() }; selDate = todayStr(); renderCal(); };
+
+    function renderList() {
+        var rows = list().filter(function (r) { return r && r.date; })
+            .sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+        var body = $('wxTableBody');
+        if (!rows.length) { body.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">還沒有天氣紀錄，先在上面選一個符號吧 🌤️</td></tr>'; return; }
+        body.innerHTML = rows.map(function (r) {
+            var tags = (r.tags || []).map(function (k) { return emoji(k) + label(k); }).join(' ');
+            return '<tr><td>' + esc(r.date) + ' ' + wd(r.date) + '</td><td class="wx-tags">' + (tags || '-') + '</td><td class="bowel-note-cell">' + (esc(r.note) || '-') + '</td>' +
+                '<td class="action-cell"><button class="btn-sm btn-edit" onclick="wxEdit(\'' + r.date + '\')">編輯</button>' +
+                '<button class="btn-sm btn-delete" onclick="wxDelete(\'' + r.date + '\')">刪除</button></td></tr>';
+        }).join('');
+    }
+
+    function renderCal() {
+        var map = {}; list().forEach(function (r) { if (r && r.date) map[r.date] = r; });
+        var first = new Date(cur.y, cur.m, 1).getDay();
+        var days = new Date(cur.y, cur.m + 1, 0).getDate();
+        var today = todayStr();
+        $('wxCalTitle').textContent = cur.y + ' 年 ' + (cur.m + 1) + ' 月';
+
+        var cnt = {}, recorded = 0;
+        for (var d = 1; d <= days; d++) {
+            var r = map[ymd(cur.y, cur.m, d)];
+            if (r) { recorded++; (r.tags || []).forEach(function (k) { cnt[k] = (cnt[k] || 0) + 1; }); }
+        }
+        var parts = WX.filter(function (w) { return cnt[w[0]]; }).map(function (w) { return w[1] + cnt[w[0]]; });
+        $('wxCalSummary').innerHTML = '本月已記 <b>' + recorded + '</b> 天' + (parts.length ? '：' + parts.join(' ') : '');
+
+        var html = '';
+        for (var i = 0; i < first; i++) html += '<div class="bcal-cell bcal-out"></div>';
+        for (var d2 = 1; d2 <= days; d2++) {
+            var ds = ymd(cur.y, cur.m, d2), rec = map[ds];
+            var cls = 'bcal-cell' + (rec ? ' bcal-l1' : '') + (ds === today ? ' bcal-today-c' : '') + (ds === selDate ? ' bcal-sel' : '');
+            var tags = rec ? (rec.tags || []) : [];
+            var ico = tags.slice(0, 4).map(emoji).join('') + (tags.length > 4 ? '+' + (tags.length - 4) : '');
+            html += '<button type="button" class="' + cls + '" onclick="wxPick(\'' + ds + '\')"><span class="bcal-d">' + d2 + '</span>' + (ico ? '<span class="wx-ico">' + ico + '</span>' : '') + '</button>';
+        }
+        $('wxCalGrid').innerHTML = html;
+
+        var det = $('wxCalDetail');
+        if (!selDate) { det.innerHTML = '<div class="bcal-empty">點一天可以查看或修改 🌤️</div>'; return; }
+        var sr = map[selDate];
+        var head = '<div class="bcal-dt">' + selDate + ' ' + wd(selDate) + '</div>';
+        if (!sr) det.innerHTML = head + '<div class="bcal-empty">這天還沒記錄，上面選符號後按「儲存」就好。</div>';
+        else {
+            var tg = (sr.tags || []).map(function (k) { return emoji(k) + label(k); }).join('　') || '-';
+            det.innerHTML = head + '<div class="bcal-rec"><div class="bcal-rn">' + tg + (sr.note ? '\n' + esc(sr.note) : '') + '</div></div>' +
+                '<button type="button" class="bcal-go" onclick="wxEdit(\'' + selDate + '\')">編輯這天</button> ' +
+                '<button type="button" class="bcal-go" onclick="wxDelete(\'' + selDate + '\')">刪除</button>';
+        }
+    }
+
+    window.renderWeather = function () {
+        if (!$('wxTableBody')) return;
+        list();
+        if (view === 'cal') renderCal(); else renderList();
+    };
+
+    window.addEventListener('load', function () {
+        buildChips();
+        var inp = $('weatherDate');
+        inp.value = todayStr();
+        inp.addEventListener('change', function () { loadForm(inp.value); });
+        loadForm(inp.value);
+        renderWeather();
+    });
+})();
+</script>
 </body>
 </html>

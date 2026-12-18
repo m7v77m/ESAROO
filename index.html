@@ -5682,7 +5682,7 @@ html body #tab-elec .search-panel {
     html body .ea-wrap:not(.ea-collapsed) { padding-bottom: var(--zl-gap) !important; }
     html body #tab-elec .search-panel { padding: var(--zl-gap) !important; }         /* 搜尋面板→月份標籤 */
     html body .ea-wrap { margin-bottom: var(--zl-gap) !important; }                  /* 統計中框→搜尋面板 */
-    html body .ea-cards { gap: var(--zl-gap) !important; }                           /* 統計小卡之間 */
+    html body .ea-cards { gap: 9.5px !important; }                           /* 統計小卡之間 */
     html body #elecSelectionPanel { margin-top: var(--zl-gap) !important; }          /* 已選取統計：與小卡的距離 */
 }
 
@@ -5768,9 +5768,9 @@ html body .container {
 <!-- 額外加碼：將 8 個小卡片的內裡上下徹底壓扁扁 -->
 <style>
 html body .ea-cards .ea-card {
-    padding-top: 3.5px !important;  /* 強制將卡片內裡上方縮小到 3.5px */
-    padding-bottom: 3.5px !important; /* 強制將卡片內裡下方縮小到 3.5px */
-    gap: 0.5px !important;            /* 縮小卡片內部標題與數字之間的上下間距 */
+    padding-top: 4px !important;    /* 強制將卡片內裡上方縮小到 4px */
+    padding-bottom: 4px !important; /* 強制將卡片內裡下方縮小到 4px */
+    gap: 0.5px !important;          /* 縮小卡片內部標題與數字之間的上下間距 */
 }
 
 html body .ea-cards .ea-card .ea-card-label {
@@ -6375,7 +6375,7 @@ html body #tab-weather.wx-cal-mode { padding-bottom: 10.5px !important; }
 </style>
 <script id="weather-js">
 (function () {
-    var DEFAULT_WX = [['sun','🌞','炙陽'],['partly','⛅','多雲'],['cloudy','☁','陰天'],['storm','🌈','彩虹'],['rain','🌧','小雨/中雨'],['storm','⚡','閃電/打雷'],['storm','⛈','雷電暴雨'],['wind','💨','刮風'],['wind','🌪','颱風'],['freeze','❄','寒流']];
+    var DEFAULT_WX = [['sun','🌞','炙陽'],['partly','⛅','多雲'],['cloudy','☁','陰天'],['rainbow','🌈','彩虹'],['rain','🌧','小雨/中雨'],['thunder','⚡','閃電/打雷'],['thunderstorm','⛈','雷電暴雨'],['wind','💨','刮風'],['typhoon','🌪','颱風'],['coldwave','❄','寒流']];
     var WX = DEFAULT_WX.slice();
     var MAP = {};
     function rebuildMap() { MAP = {}; WX.forEach(function (w) { MAP[w[0]] = w; }); }

@@ -382,9 +382,9 @@
         }
 
         .btn-add {
-            background-color: var(--matcha);
-            color: #fff;
-            margin-top: 2.5px;
+            background-color: #F0DFC0;
+            color: #7A6A5A;
+            margin-top: 2.0px;
         }
         .btn-add:hover {
             background-color: var(--matcha-dark);
@@ -3053,8 +3053,8 @@ html body #itemTableBody tr:last-child td { border-bottom: 1px solid #D4B896 !im
             <div class="nav-item">
                 <button class="nav-btn">模式 ▾</button>
                 <div class="dropdown-content">
-                    <a href="javascript:void(0)" class="tab-link active" onclick="switchTab(event, 'tab-elec')">`⚡° 電費 .˖𓍢ִ໋𖧧</a>
-                    <a href="javascript:void(0)" class="tab-link" onclick="switchTab(event, 'tab-items')">`🛒° 用品 .˖𓍢ִ໋𖧧</a>
+                    <a href="javascript:void(0)" class="tab-link active" onclick="switchTab(event, 'tab-elec')">`📉° 電費 .˖𓍢ִ໋𖧧</a>
+                    <a href="javascript:void(0)" class="tab-link" onclick="switchTab(event, 'tab-items')">`🛍° 用品 .˖𓍢ִ໋𖧧</a>
                     <a href="javascript:void(0)" class="tab-link" onclick="switchTab(event, 'tab-other')">`💩° 灌溉 .˖𓍢ִ໋𖧧</a>
                     <a href="javascript:void(0)" class="tab-link" onclick="switchTab(event, 'tab-weather')">`🌤️° 天氣 .˖𓍢ִ໋𖧧</a>
                 </div>
@@ -5768,9 +5768,9 @@ html body .container {
 <!-- 額外加碼：將 8 個小卡片的內裡上下徹底壓扁扁 -->
 <style>
 html body .ea-cards .ea-card {
-    padding-top: 7px !important;    /* 強制將卡片內裡上方縮小到 4px */
-    padding-bottom: 7px !important; /* 強制將卡片內裡下方縮小到 5px */
-    gap: 1px !important;            /* 縮小卡片內部標題與數字之間的上下間距 */
+    padding-top: 3.5px !important;  /* 強制將卡片內裡上方縮小到 3.5px */
+    padding-bottom: 3.5px !important; /* 強制將卡片內裡下方縮小到 3.5px */
+    gap: 0.5px !important;            /* 縮小卡片內部標題與數字之間的上下間距 */
 }
 
 html body .ea-cards .ea-card .ea-card-label {
@@ -6348,7 +6348,7 @@ html body #wxChips .filter-tag {
 }
 #wxChips .wx-e { display: block; font-size: 18px; line-height: 1.25; }
 html body #wxChips .ft-name { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
-.wx-manage-btn { margin-left: 6px; padding: 2px 9px; border: 1px dashed #8fa382; border-radius: 999px; background: transparent; color: var(--matcha-dark); font: inherit; font-size: 12px; cursor: pointer; }
+.wx-manage-btn { margin-left: 6px; padding: 2px 9px; border: 1px dashed #8fa382; border-radius: 999px; background: transparent; color: var(--matcha-dark); font: inherit; font-size: 10.5px; cursor: pointer; }
 .wx-manager { margin-top: 10.5px; padding: 10.5px; border: 1px dashed #D4B896; border-radius: 15px; background: var(--cream); box-sizing: border-box; max-width: 100%; }
 .wx-manager-title { font-weight: 700; color: var(--matcha-dark); margin-bottom: 6.5px; }
 .wx-manager-row, .wx-manager-add { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 6.5px; align-items: center; margin-bottom: 6.5px; }
@@ -6375,8 +6375,7 @@ html body #tab-weather.wx-cal-mode { padding-bottom: 10.5px !important; }
 </style>
 <script id="weather-js">
 (function () {
-    var DEFAULT_WX = [['sunny','☀️','晴'],['partly','⛅','多雲'],['cloudy','☁️','陰'],['rain','🌧️','雨'],['storm','⛈️','雷雨'],
-              ['fog','🌫️','霧霾'],['wind','💨','大風'],['hot','🥵','悶熱'],['cold','🥶','濕冷'],['freeze','❄️','寒流']];
+    var DEFAULT_WX = [['sun','🌞','炙陽'],['partly','⛅','多雲'],['cloudy','☁','陰天'],['storm','🌈','彩虹'],['rain','🌧','小雨/中雨'],['storm','⚡','閃電/打雷'],['storm','⛈','雷電暴雨'],['wind','💨','刮風'],['wind','🌪','颱風'],['freeze','❄','寒流']];
     var WX = DEFAULT_WX.slice();
     var MAP = {};
     function rebuildMap() { MAP = {}; WX.forEach(function (w) { MAP[w[0]] = w; }); }

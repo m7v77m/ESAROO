@@ -3399,7 +3399,7 @@ html body #itemTableBody tr:last-child td { border-bottom: 1px solid #D4B896 !im
         <div id="tab-weather" class="tab-content">
             <div class="form-group">
                 <div class="input-box">
-                    <label>日期</label>
+                    <label>紀錄日期</label>
                     <input type="date" id="weatherDate">
                 </div>
                 <div class="input-box" style="flex-grow:1; max-width:600px;">
@@ -3407,7 +3407,7 @@ html body #itemTableBody tr:last-child td { border-bottom: 1px solid #D4B896 !im
                     <input type="text" id="weatherNote" maxlength="100" placeholder="例如：早上涼、下午悶熱">
                 </div>
                 <div class="input-box" style="width:100%;">
-                    <label>天氣（可複選）</label>
+                    <label>天氣樣式（可複選）</label>
                     <div id="wxChips" class="tag-container"></div>
                     <div id="wxManager" class="wx-manager" style="display:none;">
                         <div class="wx-manager-title">天氣符號管理</div>
@@ -6671,5 +6671,19 @@ html body #tab-weather .wx-cal-btn { margin-top: 8px !important; border-radius: 
     setTimeout(sync, 100);
 })();
 </script>
+<style id="list-action-gap">
+/* 灌溉／天氣列表：編輯、刪除上中下間隙等高 */
+html body :is(#tab-other, #tab-weather) > table td.action-cell {
+    padding-top: 6.5px !important;
+    padding-bottom: 6.5px !important;
+}
+html body :is(#tab-other, #tab-weather) > table td.action-cell .btn-sm {
+    display: block !important;
+    margin: 0 auto !important;
+}
+html body :is(#tab-other, #tab-weather) > table td.action-cell .btn-sm + .btn-sm {
+    margin-top: 6.5px !important;
+}
+</style>
 </body>
 </html>

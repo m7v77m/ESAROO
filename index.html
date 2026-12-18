@@ -6566,9 +6566,9 @@ html body #tab-weather.wx-cal-mode { padding-bottom: 10.5px !important; }
         if (!sr) det.innerHTML = head + '<div class="bcal-empty">這天還沒記錄，上面選符號後按「儲存」就好。</div>';
         else {
             var tg = (sr.tags || []).map(function (k) { return emoji(k) + label(k); }).join('　') || '-';
-            det.innerHTML = head + '<div class="bcal-rec"><div class="bcal-rn">' + tg + (sr.note ? '\n' + esc(sr.note) : '') + '</div></div>' +
-                '<button type="button" class="bcal-go" onclick="wxEdit(\'' + selDate + '\')">編輯這天</button> ' +
-                '<button type="button" class="bcal-go" onclick="wxDelete(\'' + selDate + '\')">刪除</button>';
+            det.innerHTML = head + '<div class="bcal-rec"><div class="bcal-rn"><div class="wx-cal-tags">' + tg + '</div>' + (sr.note ? '<div class="wx-cal-note">' + esc(sr.note) + '</div>' : '') + '</div></div>' +
+                '<button type="button" class="btn-sm btn-edit wx-cal-btn" onclick="wxEdit(\'' + selDate + '\')">編輯</button> ' +
+                '<button type="button" class="btn-sm btn-delete wx-cal-btn" onclick="wxDelete(\'' + selDate + '\')">刪除</button>';
         }
     }
 
@@ -6646,5 +6646,31 @@ html body #tab-weather .wx-manager-add > * { width: 100% !important; min-width: 
 html body #tab-weather .form-group .input-box:nth-child(3) { margin-top: 14px !important; }
 html body #tab-weather .bcal-switch { margin-top: 18px !important; }
 </style>
+<style id="wx-cal-detail-fix">
+html body #tab-weather .wx-cal-note { margin-top: 7px !important; line-height: 1.5 !important; }
+html body #tab-weather .wx-cal-tags { line-height: 1.5 !important; }
+html body #tab-weather .wx-cal-btn { margin-top: 8px !important; }
+</style>
+<script id="sync-card-width">
+(function () {
+    function sync() {
+        var nav = document.querySelector('body > .navbar');
+        if (!nav) return;
+        var w = nav.getBoundingClientRect().width;
+        var left = nav.getBoundingClientRect().left;
+        document.querySelectorAll('body > .container > .tab-content').forEach(function (card) {
+            card.style.setProperty('width', w + 'px', 'important');
+            card.style.setProperty('max-width', w + 'px', 'important');
+            card.style.setProperty('margin-left', left + 'px', 'important');
+            card.style.setProperty('margin-right', '0px', 'important');
+            card.style.setProperty('box-sizing', 'border-box', 'important');
+        });
+    }
+    window.addEventListener('load', sync);
+    window.addEventListener('resize', sync);
+    document.addEventListener('DOMContentLoaded', sync);
+    setTimeout(sync, 100);
+})();
+</script>
 </body>
 </html>

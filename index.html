@@ -336,7 +336,7 @@
         }
 
         .input-box label {
-            font-size: 12px;
+            font-size: 14px;
             color: var(--text-light);
             font-weight: 500;
         }
@@ -1977,7 +1977,7 @@ table {
         flex: none !important;
     }
 
-    /* 灌溉／拉拉猴記錄日期（發生日期）同樣確保今天按鈕在框內。 */
+    /* 灌溉／拉拉猴記錄日期（紀錄日期）同樣確保今天按鈕在框內。 */
     #tab-other .date-with-today,#tab-weather .date-with-today {
         display: grid !important;
         grid-template-columns: minmax(0, 1fr) auto !important;
@@ -2385,7 +2385,7 @@ table {
    3) 灌溉／拉拉猴的「紀錄時間」不再附帶「今天」，恢復成與備註內容同寬的普通輸入框
 */
 @media screen and (max-width: 768px) {
-    /* 起始日期、結束日期、購買日期、最終日期、發生日期等日期欄位 */
+    /* 起始日期、結束日期、購買日期、最終日期、紀錄日期等日期欄位 */
     .date-with-today {
         min-height: 25px !important;
         height: 25px !important;
@@ -2430,7 +2430,7 @@ table {
 <style id="unified-date-fields">
 /* ============================================================
    ✅ 日期／時間欄位統一規格（放在所有樣式最後面，蓋過前面各版本的覆寫）
-   - 起始日期、結束日期、紀錄日期、購買日期、最終日期、發生日期、紀錄時間
+   - 起始日期、結束日期、紀錄日期、購買日期、最終日期、紀錄日期、紀錄時間
      ＝ 高度、字級、圓角都和同一頁面的其他輸入框一致
    - 標籤文字與輸入框的距離一律 4px
    - 「今天」按鈕與日期框等高、同圓角，桌機版也不再被壓扁
@@ -2668,7 +2668,7 @@ input[type="date"] { pointer-events: none !important; }   /* 不再叫出系統�
 </style>
 <style id="today-inside-date-box">
 /* 【統一】三個模式的「今天」都疊在日期框的右側裡面（不再與日期框分開）
-   電費：紀錄日期／用品：購買日期、最終日期、搜尋日期／灌溉：發生日期 */
+   電費：紀錄日期／用品：購買日期、最終日期、搜尋日期／灌溉：紀錄日期 */
 body :is(#tab-elec, #tab-items, #tab-other, #tab-weather) .date-with-today {
     position: relative !important;
     display: block !important;
@@ -2852,7 +2852,7 @@ html body #tab-other td.bowel-note-cell,html body #tab-weather td.bowel-note-cel
     line-height: 1.45;
 }
 
-/* D-3 灌溉：發生日期、紀錄時間、備註內容、操作編輯 四欄均分（手機整張表縮進螢幕，不再疊擠） */
+/* D-3 灌溉：紀錄日期、紀錄時間、備註內容、操作編輯 四欄均分（手機整張表縮進螢幕，不再疊擠） */
 @media screen and (max-width: 768px) {
     html body #tab-other > table,html body #tab-weather > table {
         display: table !important;
@@ -3346,7 +3346,7 @@ html body #itemTableBody tr:last-child td { border-bottom: 1px solid #D4B896 !im
 
             <div class="form-group">
                 <div class="input-box">
-                    <label>發生日期</label>
+                    <label>紀錄日期</label>
                     <input type="date" id="bowelDate">
                 </div>
                 <div class="input-box">
@@ -3383,7 +3383,7 @@ html body #itemTableBody tr:last-child td { border-bottom: 1px solid #D4B896 !im
             <table id="bowelTable">
                 <thead>
                     <tr>
-                        <th>發生日期</th>
+                        <th>紀錄日期</th>
                         <th>紀錄時間</th>
                         <th>備註內容</th>
                         <th>操作編輯</th>
@@ -3404,7 +3404,7 @@ html body #itemTableBody tr:last-child td { border-bottom: 1px solid #D4B896 !im
                 </div>
                 <div class="input-box" style="flex-grow:1; max-width:600px;">
                     <label>備註內容（選填）</label>
-                    <input type="text" id="weatherNote" maxlength="100" placeholder="例如：早上涼、下午悶熱">
+                    <input type="text" id="weatherNote" maxlength="100" placeholder="例如：早上濕熱、下午悶熱">
                 </div>
                 <div class="input-box" style="width:100%;">
                     <label>天氣樣式（可複選）</label>
@@ -6648,7 +6648,7 @@ html body #tab-weather .bcal-switch { margin-top: 18px !important; }
 <style id="wx-cal-detail-fix">
 html body #tab-weather .wx-cal-note { margin-top: 7px !important; line-height: 1.5 !important; }
 html body #tab-weather .wx-cal-tags { line-height: 1.5 !important; }
-html body #tab-weather .wx-cal-btn { margin-top: 8px !important; border-radius: 999px !important; padding: 0 18px !important; height: 32px !important; min-height: 32px !important; line-height: 32px !important; box-sizing: border-box !important; vertical-align: middle !important; }
+html body #tab-weather .wx-cal-btn { margin-top: 8px !important; border-radius: 999px !important; padding: 0 18px !important; height: 20px !important; min-height: 20px !important; line-height: 32px !important; box-sizing: border-box !important; vertical-align: middle !important; }
 </style>
 <script id="sync-card-width">
 (function () {
@@ -6682,7 +6682,7 @@ html body :is(#tab-other, #tab-weather) > table td.action-cell .btn-sm {
     margin: 0 auto !important;
 }
 html body :is(#tab-other, #tab-weather) > table td.action-cell .btn-sm + .btn-sm {
-    margin-top: 6.5px !important;
+    margin-top: 5.0px !important;
 }
 </style>
 </body>

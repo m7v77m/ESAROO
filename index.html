@@ -4,6 +4,11 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22central%22 text-anchor=%22middle%22 font-size=%2280%22>🐨</text></svg>">    <meta charset="UTF-8">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <style id="loading-mask-css">
+        #loadingMask { position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center; justify-content: center; background: #C6D6BA; color: #5D7A42; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; font-weight: 700; letter-spacing: .08em; transition: opacity .25s ease; }
+        #loadingMask.hide { opacity: 0; pointer-events: none; }
+    </style>
+    <noscript><style>#loadingMask { display: none !important; }</style></noscript>
     <title>𓇢 𓆸 𓂃 綜合紀錄 𓂃 ೃ ࿔</title>
     <style>
     /* ===== 手機版防膨大與固定寬度修復 ===== */
@@ -3026,6 +3031,7 @@ html body #itemTableBody tr:last-child td { border-bottom: 1px solid #D4B896 !im
 </style>
 </head>
 <body>
+    <div id="loadingMask">綜合紀錄載入中…</div>
 
     <!-- ===== 導航欄 ===== -->
     <nav class="navbar">
@@ -3403,7 +3409,7 @@ html body #itemTableBody tr:last-child td { border-bottom: 1px solid #D4B896 !im
                     <input type="text" id="weatherNote" maxlength="100" placeholder="例如：早上涼、下午悶熱">
                 </div>
                 <div class="input-box" style="width:100%;">
-                    <label>天氣（可複選） <button type="button" class="wx-manage-btn" onclick="wxToggleManager()">✏️ 編輯符號</button></label>
+                    <label>天氣（可複選）</label>
                     <div id="wxChips" class="tag-container"></div>
                     <div id="wxManager" class="wx-manager" style="display:none;">
                         <div class="wx-manager-title">天氣符號管理</div>
@@ -3416,8 +3422,11 @@ html body #itemTableBody tr:last-child td { border-bottom: 1px solid #D4B896 !im
                         <div class="wx-manager-note">改符號或名稱後會自動儲存；刪除符號不會刪除已記錄的天氣。</div>
                     </div>
                 </div>
-                <button type="button" class="btn-add" id="wxSaveBtn" onclick="wxSave()">儲存</button>
-                <button type="button" class="btn-reset" id="wxDelBtn" onclick="wxDeleteForm()" style="display:none;">刪除這天</button>
+                <div class="wx-action-row">
+                    <button type="button" class="wx-manage-btn" onclick="wxToggleManager()">✏️ 編輯符號</button>
+                    <button type="button" class="btn-add" id="wxSaveBtn" onclick="wxSave()">儲存</button>
+                    <button type="button" class="btn-reset" id="wxDelBtn" onclick="wxDeleteForm()">刪除這天</button>
+                </div>
             </div>
 
             <div class="bcal-switch" id="wxSwitch">
@@ -6455,7 +6464,7 @@ html body #tab-weather.wx-cal-mode { padding-bottom: 10.5px !important; }
         sel = rec && Array.isArray(rec.tags) ? rec.tags.slice() : [];
         $('weatherNote').value = rec ? (rec.note || '') : '';
         $('wxSaveBtn').textContent = rec ? '更新這天' : '儲存';
-        $('wxDelBtn').style.display = rec ? '' : 'none';
+        $('wxDelBtn').style.visibility = rec ? 'visible' : 'hidden';
         paintChips();
     }
 
@@ -6579,6 +6588,30 @@ html body #tab-weather.wx-cal-mode { padding-bottom: 10.5px !important; }
         loadForm(inp.value);
         renderWeather();
     });
+})();
+</script>
+<style id="final-width-and-weather-actions">
+/* 導航列卡片與下方大卡片同寬：左右都留 9.5px */
+html body .navbar { margin-left: 9.5px !important; margin-right: 9.5px !important; width: auto !important; max-width: none !important; box-sizing: border-box !important; }
+html body .container { padding-left: 9.5px !important; padding-right: 9.5px !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }
+html body .tab-content { width: 100% !important; max-width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; box-sizing: border-box !important; }
+/* 天氣三顆按鈕一橫排等寬：虛線編輯＋實心更新＋實心刪除 */
+html body #tab-weather .wx-action-row { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6.5px !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }
+html body #tab-weather .wx-action-row > button { width: 100% !important; min-width: 0 !important; max-width: 100% !important; height: 42px !important; margin: 0 !important; padding: 4px 2px !important; box-sizing: border-box !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; font-size: 14px !important; }
+html body #tab-weather .wx-action-row .wx-manage-btn { border: 1.5px dashed #8fa382 !important; background: transparent !important; color: var(--matcha-dark) !important; }
+</style>
+<script id="loading-mask-js">
+(function () {
+    function hideMask() {
+        var m = document.getElementById('loadingMask');
+        if (!m || m.classList.contains('hide')) return;
+        m.classList.add('hide');
+        setTimeout(function () { if (m.parentNode) m.parentNode.removeChild(m); }, 300);
+    }
+    window.addEventListener('load', function () {
+        requestAnimationFrame(function () { requestAnimationFrame(hideMask); });
+    });
+    setTimeout(hideMask, 3000);
 })();
 </script>
 </body>

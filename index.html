@@ -244,8 +244,8 @@
         .search-title {
             font-weight: 600;
             width: 100%;
-            font-size: 13px;
-            color: var(--matcha);
+            font-size: 15px;
+            color: #5D7A42;
             margin-bottom: 12px;
             margin-top: 2px;
             letter-spacing: 0.3px;
@@ -1597,7 +1597,7 @@ table {
    只調整手機呈現，不改資料與功能邏輯。
    ============================================================ */
 @media screen and (max-width: 768px) {
-    /* 用品：移除「用品紀錄搜尋」面板的視覺佔位，保留原本 DOM 與篩選邏輯 */
+    /* 用品：移除「用品統計／點選查看／關鍵搜尋」面板的視覺佔位，保留原本 DOM 與篩選邏輯 */
     #tab-items .search-panel.tab-search-panel {
         display: block !important;
     }
@@ -1771,7 +1771,7 @@ table {
    只覆蓋手機版最後的版面，不改資料邏輯。
    ============================================================ */
 @media screen and (max-width: 768px) {
-    /* 用品頁：既然「用品紀錄搜尋」已移除，新增用品區直接吃滿整張手機卡片。 */
+    /* 用品頁：既然「用品統計／點選查看／關鍵搜尋」已移除，新增用品區直接吃滿整張手機卡片。 */
     #tab-items .search-panel.tab-search-panel {
         display: block !important;
     }
@@ -2533,7 +2533,7 @@ body :is(#tab-elec, #tab-items, #tab-other, #tab-weather) .date-with-today .toda
 }
 </style>
 <style id="items-gap-and-note-modal">
-/* 用品頁（手機／平板單欄）：用品紀錄搜尋卡片與分類管理卡片之間補上 10.5px，跟下方明細表的間距一致 */
+/* 用品頁（手機／平板單欄）：用品統計／點選查看／關鍵搜尋卡片與分類管理卡片之間補上 10.5px，跟下方明細表的間距一致 */
 @media screen and (max-width: 768px) {
     #tab-items .mobile-items-batch-panel { margin-top: 10.5px !important; }
 }
@@ -3204,7 +3204,7 @@ html body #itemTableBody tr:last-child td { border-bottom: 1px solid #D4B896 !im
                 
                 <!-- 1. 搜尋面板 - 左邊 -->
                 <div class="search-panel tab-search-panel" style="border-radius: var(--radius-md);">
-                    <div class="search-title">&ensp;🔍 用品紀錄搜尋</div>
+                    <div class="search-title">&ensp;🔍 用品統計／點選查看／關鍵搜尋</div>
                     <div class="input-box" style="width:100%; margin-bottom:10.5px; margin-top:2px;">
                         <label>分類篩選</label>
                         <div id="itemFilterTags" class="tag-container"></div>
@@ -3404,7 +3404,7 @@ html body #itemTableBody tr:last-child td { border-bottom: 1px solid #D4B896 !im
                 </div>
                 <div class="input-box" style="flex-grow:1; max-width:600px;">
                     <label>備註內容（選填）</label>
-                    <input type="text" id="weatherNote" maxlength="100" placeholder="例如：早上濕熱、下午悶熱">
+                    <input type="text" id="weatherNote" maxlength="100" placeholder="早上濕熱、下午悶熱">
                 </div>
                 <div class="input-box" style="width:100%;">
                     <label>天氣樣式（可複選）</label>

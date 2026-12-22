@@ -2931,7 +2931,7 @@ html body #tab-other td.bowel-note-cell,html body #tab-weather td.bowel-note-cel
     }
 }
 
-/* ② 電費：勾選後的「已選取統計」框 → 1.5px 虛線 #8fa382 */
+/* ② 電費：勾選後的「已選取範圍統計」框 → 1.5px 虛線 #8fa382 */
 html body #elecSelectionPanel {
     border: 1.5px dashed #8fa382 !important;
 }
@@ -3077,11 +3077,11 @@ html body #itemTableBody tr:last-child td { border-bottom: 1px solid #D4B896 !im
         <div id="tab-elec" class="tab-content active">
             <!-- ===== 電費統計：依備註切出的每月抄表週期 ===== -->
             <div id="elecAnalytics" class="ea-wrap">
-                <div class="ea-title" onclick="toggleElecAnalytics()" title="點一下收合／展開"><span class="ea-caret" id="eaCaret">▾</span> 📊 電費統計 <span class="ea-sub">（每月週期＝備註「N月→第1天」到「N月→電費X元」；勾選明細會在這裡顯示已選取統計）</span></div>
+                <div class="ea-title" onclick="toggleElecAnalytics()" title="點一下收合／展開"><span class="ea-caret" id="eaCaret">▾</span> 📊 電費統計 <span class="ea-sub">（每月週期＝備註「N月→第1天」到「N月→電費X元」；勾選明細會在這裡顯示已選取範圍統計）</span></div>
                 <div class="ea-cards" id="eaCards"></div>
                     <!-- 直接從靈魂深處把粉紅橫條徹底抹平、不留任何殘影 -->
 <div class="batch-panel" id="elecSelectionPanel" style="display: none; margin: 10.5px 0 0 0 !important; padding: 8px 15px 8px 15px !important; gap: 0px !important; box-shadow: none !important; border: 1.5px dashed #8fa382 !important; border-bottom: 1.5px dashed #8fa382 !important; background-color: var(--matcha-pale) !important;">
-    <div style="font-weight: 600; font-size: 13.0px; color: var(--matcha-dark); margin: 0 0 6px 0 !important; padding: 0 !important; line-height: 1.2 !important; width: 100%;">✅ 已選取統計：</div>
+    <div style="font-weight: 600; font-size: 13.0px; color: var(--matcha-dark); margin: 0 0 6px 0 !important; padding: 0 !important; line-height: 1.2 !important; width: 100%;">✅ 已選取範圍統計：</div>
     <div style="display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 5px 9px !important; width: 100% !important; text-align: left !important; margin-left: -10px !important; margin-bottom: 0px !important; padding-bottom: 0px !important; border-bottom: none !important;">
         <span style="font-size:12.5px; color:var(--text-light); white-space: nowrap;">｜已選項目 <strong id="selElecCount">0</strong> 筆</span>
         <span style="font-size:12.5px; color:var(--danger); font-weight:500; white-space: nowrap;">｜總計電費：<strong id="selElecNoteCost">0</strong> 元</span>
@@ -5683,7 +5683,7 @@ html body #tab-elec .search-panel {
     html body #tab-elec .search-panel { padding: var(--zl-gap) !important; }         /* 搜尋面板→月份標籤 */
     html body .ea-wrap { margin-bottom: var(--zl-gap) !important; }                  /* 統計中框→搜尋面板 */
     html body .ea-cards { gap: 9px !important; }                                     /* 統計小卡之間 */
-    html body #elecSelectionPanel { margin-top: var(--zl-gap) !important; }          /* 已選取統計：與小卡的距離 */
+    html body #elecSelectionPanel { margin-top: var(--zl-gap) !important; }          /* 已選取範圍統計：與小卡的距離 */
 }
 
 /* ④ 手機導覽列：第一排標題置中，第二排 檔案／模式／檢視 平均分開 */
@@ -5729,7 +5729,7 @@ html body #elecAnalytics.ea-wrap {
     padding-bottom: 6px !important;     /* 保留原設定：縮緊大卡片內部下邊距 */
 }
 
-/* 🎯 2. 精準降伏已選取統計卡片：保持極致壓扁，並徹底擦掉底部的粉紅半透明陰影與紅痕 */
+/* 🎯 2. 精準降伏已選取範圍統計卡片：保持極致壓扁，並徹底擦掉底部的粉紅半透明陰影與紅痕 */
 html body #elecSelectionPanel {
     margin-bottom: -2px !important;      /* 統計卡片下方鎖定 -2px 緊密距離 */
     box-shadow: none !important;        /* 核心魔法：直接蒸發掉底部的半透明粉紅陰影！ */

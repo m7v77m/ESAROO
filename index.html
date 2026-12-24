@@ -2606,8 +2606,10 @@ html body #itemFilterTags .filter-tag {
 .ea-chart { background: var(--cream); border: 1px solid var(--border-light); border-radius: 15px; padding: 0px; }
 .ea-chart svg { display: block; width: 100%; height: auto; }
 .ea-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 15px; }
-.ea-table { width: 100%; min-width: 700px; border-collapse: collapse; font-size: 13px; margin: 0; }
-.ea-table th, .ea-table td { padding: 7px 8px; white-space: nowrap; }
+.ea-table { width: 100%; min-width: 700px; border-collapse: collapse; font-size: 13px; margin: 0; table-layout: auto !important; }
+.ea-table th, .ea-table td { padding: 7px 5px; white-space: nowrap; }
+.ea-table th:nth-child(2), .ea-table td:nth-child(2) { min-width: 92px; }
+.ea-table th:nth-child(8), .ea-table td:nth-child(8) { min-width: 104px; }
 .ea-table td { border-bottom: 1px dashed #D4B896; }
 .ea-table tbody tr { cursor: pointer; }
 .ea-table tbody tr.ea-active { background: var(--matcha-pale); }
@@ -3325,6 +3327,21 @@ html body :is(#tab-other, #tab-weather) > table td.action-cell .btn-sm {
 html body :is(#tab-other, #tab-weather) > table td.action-cell .btn-sm + .btn-sm {
     margin-top: 5.0px !important;
 }
+
+/* ==== 2026-12-24 按鈕顏色（依截圖右下色樣，9 顆） ==== */
+/* 電費：重新設定＝淺奶茶、新增紀錄＝深奶茶、自動編號＝淺奶茶 */
+html body #tab-elec .search-panel .btn-reset { background-color: #E8D5C4 !important; color: #7A6A5A !important; }
+html body #tab-elec .btn-add { background-color: #C4956A !important; color: #FFFFFF !important; }
+html body #tab-elec #btnAutoSerial { background-color: #E8D5C4 !important; color: #7A6A5A !important; }
+/* 用品：套用選項＝抹茶綠、管理分類＝深奶茶、新增紀錄＝抹茶綠 */
+html body #tab-items button[onclick="batchUpdateCategory()"] { background-color: #8FA382 !important; color: #FFFFFF !important; }
+html body #tab-items button[onclick="openCategoryModal()"] { background-color: #C4956A !important; color: #FFFFFF !important; }
+html body #tab-items .btn-add { background-color: #8FA382 !important; color: #FFFFFF !important; }
+/* 灌溉：新增紀錄＝抹茶綠 */
+html body #tab-other .btn-add { background-color: #8FA382 !important; color: #FFFFFF !important; }
+/* 天氣：更新這天＝深奶茶、刪除這天＝抹茶綠 */
+html body #tab-weather #wxSaveBtn { background-color: #C4956A !important; color: #FFFFFF !important; }
+html body #tab-weather #wxDelBtn { background-color: #8FA382 !important; color: #FFFFFF !important; }
 </style>
     <noscript><style>#loadingMask { display: none !important; }</style></noscript>
     <title>𓇢 𓆸 𓂃 綜合紀錄 𓂃 ೃ ࿔</title>

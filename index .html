@@ -956,7 +956,7 @@
             margin-top: 13px;
         }
         .text-edit-modal-buttons button {
-            padding: 6px 17px;
+            padding: 8px 30px;
             border-radius: var(--radius-full);
             border: none;
             font-weight: 600;
@@ -3499,10 +3499,10 @@ input[type="date"] { pointer-events: none !important; }   /* 不再叫出系統�
     <style>
     
         .bd-set-row input[type="number"] {
-            height: 27px !important;       /* 👈 高度微縮（從48px縮小到38px，剛剛好的厚度） */
+            height: 26px !important;       /* 👈 高度微縮（從48px縮小到26px，剛剛好的厚度） */
             border-radius: 14px !important;/* 👈 圓角加大（讓白色框框變得圓滾滾的更可愛） */
             padding: 0 12px !important;    /* 👈 保持內縮距離 */
-            font-size: 1.0rem !important; /* 👈 字體微調（保持大字好閱讀，同時完美適應新高度） */
+            font-size: 0.9rem !important;  /* 👈 字體微調（保持大字好閱讀，同時完美適應新高度） */
             font-color: #fff8eb;
             background: #8fa382;/* 
         }
@@ -3511,7 +3511,7 @@ input[type="date"] { pointer-events: none !important; }   /* 不再叫出系統�
     <div class="text-edit-modal-box" style="max-width:440px;max-height:94vh;overflow-y:auto;">
         <h4>💰 每月預算設定 <span class="text-muted">（留空 = 不設；支出填負數、收入填正數）</span></h4>
         <div id="bdScroll" style="max-height:52vh;overflow-y:auto;">
-            <div class="bd-set-row"><label>💰總支（自動加總）</label><input type="number" id="bdTotalInput" step="any" readonly placeholder="自動 = 各類目加總" style="opacity:.85;"></div>
+            <div class="bd-set-row"><label>💰總支出額度（自動加總）</label><input type="number" id="bdTotalInput" step="any" readonly placeholder="自動 = 各類目加總" style="opacity:.95;"></div>
             <div id="bdCatInputs"></div>
         </div>
         <div id="bdCalcPop" class="calculator-pop" style="display:none;position:static;width:auto;margin:10px 0 0;box-shadow:none;">
@@ -4229,7 +4229,7 @@ function loadLocalData() {
             document.getElementById('bdCatInputs').innerHTML = (state.categories || []).map((c, i) =>
                 '<div class="bd-set-row"><label>📂 ' + bdEsc(c) + '</label><input type="number" step="any" id="bdIn_' + i + '" data-cat="' + bdEsc(c) + '" value="' +
                 ((b.cats && b.cats[c]) ? b.cats[c] : '') + '" placeholder="不設">' +
-                '<button type="button" class="bd-calc-btn" onclick="bdCalcOpen(\'bdIn_' + i + '\',\'' + bdEsc(c).replace(/'/g, "\\'") + '\')" title="計算機">🎨</button></div>').join('');
+                '<button type="button" class="bd-calc-btn" onclick="bdCalcOpen(\'bdIn_' + i + '\',\'' + bdEsc(c).replace(/'/g, "\\'") + '\')" title="計算機">🧮</button></div>').join('');
             bdCalcClose();
             document.getElementById('budgetModal').style.display = 'flex';
         }
@@ -4240,7 +4240,7 @@ function loadLocalData() {
         function bdCalcOpen(inputId, label) {
             bdCalcTarget = inputId;
             bdCalcExpr = '';
-            document.getElementById('bdCalcLabel').textContent = '🎲 計算：' + label;
+            document.getElementById('bdCalcLabel').textContent = '🧮 計算：' + label;
             document.getElementById('bdCalcPop').style.display = 'block';
             document.getElementById('bdScroll').style.maxHeight = '24vh';
             bdCalcUpdate();
@@ -6899,7 +6899,7 @@ async function saveData() {
 .bd-num { flex:0 0 62px; display:flex; flex-direction:column; align-items:flex-end; text-align:right; line-height:1.35; white-space:nowrap; font-size:0.68rem; color:var(--text-secondary); }
 .bd-note { font-size:0.68rem; margin:1px 0; text-align:center; color:var(--text-secondary); }.bd-note.over { color:var(--expense-color); font-weight:700; }
 .bd-set-row { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
-.bd-set-row label { flex:0 0 110px; font-size:0.8rem; font-weight:600; color:var(--text-primary); }
+.bd-set-row label { flex:0 0 110px; font-size:0.9rem; font-weight:600; color:var(--text-primary); }
 .bd-set-row input { flex:1; min-width:0; }
 
 .bd-calc-btn { flex:0 0 auto; width:auto; margin:0; border:none; background: transparent;; color:#fff; border-radius:10px; padding:7px 10px; font-size:0.95rem; cursor:pointer; }
@@ -8198,7 +8198,7 @@ html body .qa-wrap#quickBar .qa-mv.off { opacity: 0.3; pointer-events: none; }
 html body .qa-wrap#quickBar .qa-mv.qa-x { background: var(--expense-color); }
 </style>
 <!-- ============================================================
-     ✏️ 這次調整｜自由修改區
+     ✏ 這次調整｜自由修改區
      ============================================================ -->
 <style id="tweak-subtotal-modal-btn">
 :root {
@@ -8215,7 +8215,7 @@ html body #textEditModal .text-edit-modal-buttons button {
 }
 </style>
 <!-- ============================================================
-     ✏️ 每週支出｜版面微調（自由修改區）
+     ✏ 每週支出｜版面微調（自由修改區）
      ============================================================ -->
 <style id="weekly-layout-tweak">
 :root {

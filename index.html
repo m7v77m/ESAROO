@@ -251,7 +251,7 @@
             letter-spacing: 0.3px;
             display: block;
             padding-bottom: 6px;
-            border-bottom: 1px dashed var(--border-light);
+            border-bottom: 1px dashed #8FA382;
         }
 
         /* ===== Tab 內容 ===== */
@@ -3342,6 +3342,48 @@ html body #tab-other .btn-add { background-color: #8FA382 !important; color: #FF
 /* 天氣：更新這天＝深奶茶、刪除這天＝抹茶綠 */
 html body #tab-weather #wxSaveBtn { background-color: #C4956A !important; color: #FFFFFF !important; }
 html body #tab-weather #wxDelBtn { background-color: #8FA382 !important; color: #FFFFFF !important; }
+
+/* ==== 2026-12-24 天氣兩顆等高＋四頁配色協調 ====
+   配色原則：主要動作＝抹茶綠 #8FA382 白字；次要＝深奶茶 #C4956A 白字；
+   重新設定／輕量＝藕粉色 #E8D5C4 深字 #7A6A5A（與自訂分類同色）。
+   她先前指定的 9 顆顏色不覆蓋，衝突處保留原指定（見交付說明）。 */
+/* 天氣：更新這天與刪除這天完全等高（同高、同內距、同字級、同圓角、同邊框） */
+html body #tab-weather #wxSaveBtn,
+html body #tab-weather #wxDelBtn {
+    height: 33px !important;
+    min-height: 33px !important;
+    max-height: 33px !important;
+    padding: 0 2px !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    border: 1px solid transparent !important;
+    border-radius: 999px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transform: none !important;
+}
+html body #tab-weather #wxSaveBtn:hover,
+html body #tab-weather #wxDelBtn:hover { transform: none !important; }
+/* 用品：重新設定＝藕粉色（與自訂分類同色）；自訂分類鎖定同色 */
+html body #tab-items button[onclick="resetFilters('items')"],
+html body #tab-items button[onclick="openInlineCustomCategory()"] {
+    background-color: #E8D5C4 !important; color: #7A6A5A !important;
+}
+/* 灌溉：重新設定＝藕粉色（與電費、用品一致） */
+html body #tab-other button[onclick="resetFilters('bowel')"] {
+    background-color: #E8D5C4 !important; color: #7A6A5A !important;
+}
+/* 用品自訂分類內嵌：確認＝抹茶綠（主要）、取消＝藕粉色（輕量） */
+html body #tab-items button[onclick="saveCustomCategory()"] {
+    background-color: #8FA382 !important; color: #FFFFFF !important;
+}
+html body #tab-items button[onclick="cancelCustomCategory()"] {
+    background-color: #E8D5C4 !important; color: #7A6A5A !important;
+}
 </style>
     <noscript><style>#loadingMask { display: none !important; }</style></noscript>
     <title>𓇢 𓆸 𓂃 綜合紀錄 𓂃 ೃ ࿔</title>
